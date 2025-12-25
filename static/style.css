@@ -1,0 +1,147 @@
+:root {
+    --pink-main: #ff85a2;
+    --pink-dark: #f06292;
+    --bg-dark: #1a0510;
+    --glass: rgba(255, 255, 255, 0.12);
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; padding: 0; 
+    -webkit-tap-highlight-color: transparent; /* Hapus kotak biru saat klik di HP */
+}
+
+body {
+    background: radial-gradient(circle at center, #4a0e2e, #1a0510);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#starCanvas { position: fixed; top: 0; z-index: -1; }
+
+/* Card Style khusus Mobile */
+.mobile-card {
+    width: 85%;
+    max-width: 350px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--pink-main);
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--pink-main);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    margin: 20px 0;
+    font-size: 16px; /* Mencegah auto-zoom di iOS */
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, var(--pink-main), var(--pink-dark));
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255, 133, 162, 0.3);
+}
+
+/* Dashboard & Navigasi Bawah */
+.dashboard-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.content-view {
+    flex: 1;
+    margin: 20px 0 80px 0; /* Memberi ruang untuk nav bawah */
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--glass);
+    overflow-y: auto;
+}
+
+.mobile-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.nav-item.active { color: var(--pink-main); transform: scale(1.1); }
+
+/* Animasi */
+.hidden { display: none !important; opacity: 0; }
+.screen { transition: 0.5s ease-in-out; width: 100%; display: flex; justify-content: center; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+.pulse { animation: pulse 2s infinite; }
+
+/* Animasi Fade In Smooth */
+.fade-in {
+    animation: fadeInAnim 0.8s forwards ease-out;
+}
+
+@keyframes fadeInAnim {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Tambahan transisi untuk layar */
+.screen {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}

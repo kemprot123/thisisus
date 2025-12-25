@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Star ✨</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="starCanvas"></canvas>
+
+    <div id="login-screen" class="screen active-screen">
+        <div class="mobile-card fade-in">
+            <div class="header-status"><span class="dot"></span> ONLINE</div>
+            <h1 class="main-title">Identity?</h1>
+            <p class="guide-text">Masukkan namamu, The Star.</p>
+            <input type="text" id="username" placeholder="Username..." autocomplete="off">
+            <button class="primary-btn" onclick="handleLogin()">Inisialisasi</button>
+        </div>
+    </div>
+
+    <div id="riddle-screen" class="screen hidden">
+        <div class="mobile-card">
+            <h2 class="riddle-title">Time to riddle...</h2>
+            <div class="riddle-box">
+                <p>"I don't have wings to fly. then i hadn't eyes to crying on. And i oftenly mentioned by Baskara in his band 'Hindia'."</p>
+            </div>
+            <input type="password" id="password" placeholder="Jawaban...">
+            <button class="primary-btn pulse" onclick="handleUnlock()">Buka Kunci</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="screen hidden">
+        <div class="dashboard-container">
+            <header class="dash-header">
+                <h1 class="fade-in">Halo, Yaww ✨</h1>
+            </header>
+            
+            <div id="display-content" class="content-view glass fade-in"></div>
+
+            <nav class="mobile-nav">
+                <button class="nav-item active" onclick="showTab('letter', this)">Surat</button>
+                <button class="nav-item" onclick="showTab('gallery', this)">Galeri</button>
+                <button class="nav-item" onclick="showTab('outro', this)">Akhir</button>
+            </nav>
+        </div>
+    </div>
+
+    <audio id="musicLobby" loop preload="auto">
+        <source src="/static/gel.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="musicMain" loop preload="auto">
+        <source src="/static/tentang.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
